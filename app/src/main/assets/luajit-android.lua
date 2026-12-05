@@ -362,7 +362,7 @@ end)
 		}
 
 		local funcptr = sdlMainThread.funcptr
-		local funckey = bit.tohex(ffi.cast('uintptr_t', funcptr), bit.lshift(ffi.sizeof'uintptr_t', 1))
+		local funckey = bit.tohex(ffi.cast('uintptr_t', funcptr), ffi.sizeof'uintptr_t' << 1)
 
 		function sdlMainThread:close() end	-- I don't trust lite thread GC with lua-java ...
 		ffi.cdef[[void*(*SDL_main_callback)(void*);]]
